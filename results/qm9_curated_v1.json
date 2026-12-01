@@ -1,0 +1,95 @@
+{
+  "policy": "qm9_rdkit_curated_v1",
+  "created_utc": "2026-12-01T15:28:31.199008+00:00",
+  "versions": {
+    "torch": "2.15.0",
+    "torch-geometric": "2.8.1",
+    "rdkit": "2026.9.3"
+  },
+  "python": "3.13.7",
+  "criteria": [
+    "full RDKit sanitization",
+    "zero net formal charge",
+    "no unrepresented hydrogens",
+    "no radical electrons",
+    "one connected component",
+    "exact source atom/geometry/connectivity match"
+  ],
+  "baseline_graphs": 130831,
+  "retained_graphs": 102832,
+  "excluded_graphs": 27999,
+  "reason_counts_overlapping": {
+    "radical_electrons": 11,
+    "unrepresented_hydrogens": 25906,
+    "nonzero_net_formal_charge": 24234,
+    "sanitization_failed": 1819
+  },
+  "sanitized_issue_counts_overlapping": {
+    "radical_electrons": 11,
+    "unrepresented_hydrogens": 25906,
+    "nonzero_net_formal_charge": 24234
+  },
+  "sanitization_error_counts": {
+    "5, is greater than permitted": 1403,
+    "4, is greater than permitted": 416
+  },
+  "input_group_statistics": {
+    "retained": {
+      "graphs": 102832,
+      "nodes": 1860411,
+      "heavy_atoms": 902977,
+      "directed_edges": 3823242,
+      "containing_N": 53157,
+      "containing_O": 88900,
+      "containing_F": 1666,
+      "heavy_atom_histogram": {
+        "1": 3,
+        "2": 5,
+        "3": 9,
+        "4": 28,
+        "5": 121,
+        "6": 552,
+        "7": 2714,
+        "8": 14690,
+        "9": 84710
+      }
+    },
+    "excluded": {
+      "graphs": 27999,
+      "nodes": 498799,
+      "heavy_atoms": 247747,
+      "directed_edges": 1060274,
+      "containing_N": 26722,
+      "containing_O": 22422,
+      "containing_F": 257,
+      "heavy_atom_histogram": {
+        "4": 3,
+        "5": 6,
+        "6": 56,
+        "7": 424,
+        "8": 3189,
+        "9": 24321
+      }
+    }
+  },
+  "aromatic_sp_sp2_sp3_counts": [
+    107464,
+    61912,
+    275052,
+    566013
+  ],
+  "single_double_triple_aromatic_directed_edge_counts": [
+    3413272,
+    131698,
+    61912,
+    216360
+  ],
+  "artifacts_sha256": {
+    "data\\QM9\\processed\\data_v3.pt": "218004c342f70bfa346000ff624a7c9b9268202c1ffb5262685d84d9dbd2cfa2",
+    "data\\QM9_rdkit_raw\\raw\\gdb9.sdf": "98c4e97d50ac549b8c9f0b2114b348a9a944718e17e50d9a724b729f1deaa28e",
+    "scripts\\prepare_qm9_rdkit.py": "c62b589035bb6ecd435adab9170d9f6a5f921e0c2f98af19bdac5f4a1442c1cc",
+    "data\\QM9_rdkit_curated_v1\\processed\\data.pt": "43931b2bf7c70b3802b03d5ae6ad25fb119078b8d7052e8ae8b47a473eb34acc",
+    "results\\qm9_curated_v1_manifest.csv": "e8f7635cec47565845bd7d2eb9d8ace599c39fe46773e73a9f6420d8c05d5c8f"
+  },
+  "caveat": "A project-specific subset, not the standard QM9 benchmark. Use identical retained IDs for all paired model/feature comparisons. No target values were used for inclusion; no splits were created."
+}

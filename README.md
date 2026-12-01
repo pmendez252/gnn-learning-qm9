@@ -1,6 +1,6 @@
 # QM9 Molecular Property Prediction with Graph Neural Networks
 
-**Status: early development — theoretical preparation complete; dataset exploration pending.**
+**Status: early development — QM9 preprocessing complete on the desktop; the first scientific notebook is next.**
 
 A research-oriented learning project investigating graph neural networks for molecular property prediction on QM9. The project aims to connect chemical and physical intuition with graph representation learning, controlled experimental comparisons and reproducible implementation in PyTorch Geometric.
 
@@ -23,7 +23,7 @@ QM9 contains small organic molecules composed of hydrogen, carbon, nitrogen, oxy
 | Atomic coordinates | `(N, 3)` |
 | Molecular targets | `(1, 19)` |
 
-N is the number of atoms and E the number of directed edges. Exact dataset version and target units will be documented during exploration.
+N is the number of atoms and E the number of directed edges. Verified preprocessing uses PyG 2.8.1 and RDKit 2026.9.3. Target order and units are recorded in PROJECT_CONTEXT.md; detailed target analysis is pending.
 
 ## Planned research
 
@@ -41,7 +41,7 @@ The feature improvements are research hypotheses, not established results. More 
 | Stage | Status |
 |---|---|
 | Essential chemistry preparation | Complete |
-| Repository and molecular representation | Next / pending verification |
+| Repository and molecular representation | In progress; preprocessing audit recorded |
 | Exploratory analysis and target selection | Planned |
 | Baseline models and evaluation | Planned |
 | Chemical and geometric feature experiments | Planned |
@@ -57,7 +57,7 @@ With the appropriate project environment activated, the intended installation wo
 python -m pip install -r requirements.txt
 ```
 
-PyTorch builds and optional PyG extensions may require platform-specific installation steps. Exact supported versions, dataset setup and executable usage instructions will be added after local verification. Downloaded datasets and virtual environments should not be committed.
+PyTorch builds and optional PyG extensions may require platform-specific installation steps. The verified desktop environment uses Python 3.13.7 and PyTorch 2.15.0 CPU. Dataset setup and reproduction commands are documented in [the preprocessing guide](docs/qm9_preprocessing.md); a fresh installation on another computer has not yet been verified. Downloaded datasets and virtual environments should not be committed.
 
 ## Repository guide
 
@@ -67,7 +67,7 @@ PyTorch builds and optional PyG extensions may require platform-specific install
 - `requirements.txt` — project dependencies.
 - `notebooks/` — planned reproducible learning and analysis notebooks.
 
-Reusable Python modules, experiment configurations, tests and results will be added as implementation progresses.
+The preprocessing script is in `scripts/`, regression checks are in `tests/`, and curation reports plus the inclusion manifest are in `results/`. Reusable model modules and experiment configurations will follow as implementation progresses.
 
 ## Evaluation and limitations
 
@@ -82,3 +82,9 @@ QM9 contains small molecules and computationally generated labels. Findings shou
 - Kipf and Welling (2017). [Semi-Supervised Classification with Graph Convolutional Networks](https://arxiv.org/abs/1609.02907).
 - Veličković et al. (2018). [Graph Attention Networks](https://arxiv.org/abs/1710.10903).
 - [PyTorch Geometric QM9 documentation](https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.QM9.html).
+
+## QM9 preprocessing
+
+The project uses an explicitly documented subset of 102,832 QM9 molecules for chemical feature studies. Molecules must pass RDKit sanitization and consistency checks for neutrality, explicit hydrogens, connectivity and radical electrons. The original 130,831-graph stock dataset is preserved.
+
+This policy excludes 21.4% of stock QM9 and changes its chemical coverage. All controlled comparisons will use identical retained molecule IDs and recorded splits; results will describe this subset rather than claim direct standard-benchmark equivalence. See [the preprocessing policy and reproduction commands](docs/qm9_preprocessing.md) and [the preparation script](scripts/prepare_qm9_rdkit.py). No targets or model errors enter inclusion decisions.

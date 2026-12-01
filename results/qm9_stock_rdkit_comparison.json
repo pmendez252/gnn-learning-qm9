@@ -1,0 +1,32 @@
+{
+  "graphs": [
+    130831,
+    130831
+  ],
+  "versions": {
+    "torch": "2.15.0",
+    "torch-geometric": "2.8.1",
+    "rdkit": "2026.9.3"
+  },
+  "equal_fields": {
+    "x": true,
+    "z": true,
+    "pos": true,
+    "edge_index": true,
+    "edge_attr": true,
+    "y": true,
+    "idx": true
+  },
+  "names_equal": true,
+  "input_sha256": {
+    "data\\QM9\\processed\\data_v3.pt": "218004c342f70bfa346000ff624a7c9b9268202c1ffb5262685d84d9dbd2cfa2",
+    "data\\QM9_rdkit_raw\\processed\\data_v3.pt": "31cbcf17d6e0407fd4242b5fe52412209a1112ea63ba9e74566f12d811f311b9"
+  },
+  "rdkit_annotation_sums": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rdkit_aromatic_directed_edges": 0
+}

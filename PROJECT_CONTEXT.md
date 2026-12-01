@@ -39,7 +39,13 @@ N counts all atoms including hydrogen. E counts directed edges: each chemical bo
 | 7–9 | sp, sp², sp³ indicators |
 | 10 | Number of attached hydrogen neighbors |
 
-Examples: `data.x[:, :5]`, `data.x[:, 6]`, `data.x[:, 7:10]`. An all-zero hybridization vector means none of the three encoded categories, not necessarily a universal physical absence of hybridization. Atomic identity and atomic number encode related information. Molecular composition can be obtained by summing the first five columns.
+Examples: `data.x[:, :5]`, `data.x[:, 6]`, `data.x[:, 7:10]`. An all-zero hybridization vector means none of the three encoded categories, not a physical absence of hybridization. Atomic identity and atomic number encode related information. Molecular composition can be obtained by summing the first five columns.
+
+**Verified preprocessing limitation:** both the PyG 2.8.1 download and stock RDKit route have all-zero aromaticity/hybridization node columns and aromatic bond labels. The installed loader uses `sanitize=False`. Explicit sanitization alone passes for 129,012 graphs, but many passing SDF interpretations have unrepresented hydrogens or nonzero net formal charge. Do not equate sanitization success with full input consistency.
+
+**Decision (2026-12-01, user delegated policy selection):** use `qm9_rdkit_curated_v1` for the project's chemically annotated exploration and controlled experiments. Retain only molecules that fully sanitize, are neutral and connected, and have no unrepresented hydrogens or radical electrons. Require exact identity, atom-order, coordinate and connectivity agreement with the source graph. Retain 102,832 molecules; preserve the full 130,831-graph stock cache unchanged. No bond, charge or coordinate repairs. Only aromaticity/hybridization node columns and aligned bond labels are replaced on clones. See `docs/qm9_preprocessing.md`, the preparation script and the CSV/JSON artifacts under `results/`.
+
+**Comparison rule:** all model and feature comparisons use the same retained identifiers and later the same recorded splits. The curated subset excludes 21.4% of stock QM9, with chemically nonrandom selection; it is not the standard benchmark. No targets or prediction errors determine inclusion. Report this restriction, avoid direct claims against published full-QM9 errors, and do not describe the subset as universally chemically correct. Broader structural repairs are deferred. No model results exist.
 
 ### Edge features
 
@@ -164,6 +170,8 @@ Delocalization and global molecular effects motivate comparing receptive fields,
 
 Standard `GCNConv` accepts scalar edge weights, not multidimensional edge attributes. A fair edge-aware comparison may require a distinct layer or explicitly designed scalar weighting, not silently passing edge_attr to GCNConv.
 
+For this roadmap, baseline node features mean the 11 columns of `qm9_rdkit_curated_v1`, including its populated chemical annotations. The untouched stock-cache features are a separate representation condition on the same retained IDs; do not silently substitute them. The subset manifest records inclusion, not a train/validation/test assignment.
+
 Core pipeline: node features → message passing → node embeddings → graph pooling using batch assignments → MLP → molecular scalar or multi-target prediction. Verify batch shapes and target dimensions; avoid accidental broadcasting in losses.
 
 ## 6. Evaluation and reproducibility
@@ -199,6 +207,8 @@ First notebook should use real QM9 molecules and inspect every tensor with clear
 ## 8. Repository design and continuity
 
 Root files: `AGENTS.md` (instructions), this file (durable rationale), `PROGRESS.md` (handoff), `README.md` (public presentation), existing `requirements.txt`, `.gitignore`. Reuse current repository layout where reasonable. Create `notebooks/` as needed, and later `src/` modules for data/features/models/training/evaluation/visualization, `configs/`, `scripts/`, `tests/`, `results/`, `figures/`, and possibly `docs/`. Do not create empty scaffolding or assume the suggested layout already exists. License and publication decisions remain open.
+
+Architecture implementation decision: use a separate Python module for each architecture under `src/models/`; the initial monolithic `models.py` has been removed.
 
 Notebooks are the learning narrative; reusable logic should move into modules as the project grows. Keep machine-readable results and config references. Ignore downloaded dataset, local virtual environments, caches, temporary files, credentials and large checkpoints by default. Exact dependency versions should be reviewed in the existing requirements file; hardware-specific builds may differ.
 
